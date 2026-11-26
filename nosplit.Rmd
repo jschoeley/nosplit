@@ -580,7 +580,7 @@ lt %>%
 Simulating true multi-state data where the number of transitions is not fixed is not trivial and I won't implement it here. Instead I'll use a small example dataset -- `nlog98` -- on life histories in the Netherlands, aggregate it with my algorithm and compare the results to the episode-split approach implemented in the `Epi` and `popEpi` packages.
 
 ```{r data-ms}
-nlog98 <- read_csv('/home/jon/lucile/share/Dropbox/sci/2019-08-nosplit/dat/nlog98.csv')
+nlog98 <- read_csv('/home/jon/Dropbox/sci/2019-08-nosplit/dat/nlog98.csv')
 ```
 
 The individual level data in `nlog98` specifies origin `OR` and destination `DES` states and associated ages at entry `Tstarta` and exit `Tstopa`. As a second timescale the year at entry is given `per`. The `ID` variable identifies individuals.
