@@ -1,5 +1,6 @@
 pvt
 
+*.tar.gz
 .Rhistory
 .Rapp.history
 .Rproj.user/
