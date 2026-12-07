@@ -1,0 +1,13 @@
+Package: nosplit
+Title: Episode-split Free Aggregation of Event History Data Into Multi-state Occurrence-Exposure Tables
+Version: 0.0.0.9000
+Authors@R: 
+    person("Jonas", "Schöley", , "schoeley@demogr.mpg.de", role = c("aut", "cre"))
+Description: An episode-split free method to aggregate multi-state life-history data into time intervals. The "nosplit" method first produces summary tables from the unaltered individual level data set and then derives the interval and state specific risk sets, exposure times and transition counts via elementary calculations on the aggregated tables.
+License: LGPL (>= 3)
+Suggests: 
+    testthat (>= 3.0.0)
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
