@@ -93,6 +93,8 @@ NosplitAggregate <- function (
     summarise(
       # ...total number of exits
       W_k = n(),
+      # exits right at start of interval
+      W0_k = sum(t_out == breaks[j]),
       # total time lost in age due to exit
       Lw_k = sum(breaks[j+1]-t_out),
       .groups = 'drop'
@@ -109,6 +111,8 @@ NosplitAggregate <- function (
     summarise(
       # ...total exits
       W = sum(W_k),
+      # ...total exits right at start of the interval
+      W0 = sum(W0_k),
       # ...total time lost in interval due to exit
       Lw = sum(Lw_k),
       .groups = 'drop'
@@ -117,7 +121,7 @@ NosplitAggregate <- function (
     # of age interval and origin state
     complete(
       d_in = k_in_, j = j_,
-      fill = list(W = 0, Lw = 0)
+      fill = list(W = 0, W0 = 0, Lw = 0)
     )
   
   # tabulate entries by age and state entered into
@@ -181,7 +185,7 @@ NosplitAggregate <- function (
   # but are added later
   W_k_tab_complete <-
     W_k_tab %>%
-    select(-Lw_k) %>%
+    select(-Lw_k, -W0_k) %>%
     complete(
       d_in = k_in_, d_out = k_out_, j = j_,
       fill = list(W_k = 0)
@@ -201,7 +205,7 @@ NosplitAggregate <- function (
       # R_(j+1) = R_j + Z_j - W_j
       R = c(0, head(cumsum(Z) - cumsum(W), -1)),
       # population at risk at x_j
-      P = R + Z0,
+      P = R + Z0 - W0,
       # number of observations in j that did neither start
       # nor end during j
       Q = R - W + ZW,
