@@ -45,6 +45,12 @@ NosplitAggregate <- function (
   
   t_in = enquo(t_in); d_in = enquo(d_in);
   t_out= enquo(t_out); d_out = enquo(d_out)
+
+  ValidateBreaks(breaks)
+
+  ValidateEpisodes(select(
+    df, t_in = !!t_in, d_in = !!d_in, t_out = !!t_out, d_out = !!d_out
+  ))
   
   # total number of age intervals
   J_ = length(breaks)-1
@@ -278,9 +284,16 @@ NosplitAggregateLexis <- function (
   lexis_width = 1, precision = 1e-8
 ) {
   
-  cohort_ <- quo(cohort)
-  age_in_ <- quo(t_in); state_in_ <- quo(d_in)
-  age_out_ <- quo(t_out); state_out_ <- quo(d_out)
+  require(tidyverse)
+
+  cohort_ <- enquo(cohort)
+  age_in_ <- enquo(age_in); state_in_ <- enquo(state_in)
+  age_out_ <- enquo(age_out); state_out_ <- enquo(state_out)
+
+  ValidateEpisodes(select(
+    df, t_in = !!age_in_, d_in = !!state_in_,
+    t_out = !!age_out_, d_out = !!state_out_
+  ))
   
   # dimensions of Lexis surface
   min_cohort <- min(pull(df, !!cohort_))
