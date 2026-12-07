@@ -404,7 +404,8 @@ NosplitAggregateLexis <- function (
           select(orig, cohort, triangle, O, starts_with('to')),
         cp_counts %>%
           select(orig, cohort, triangle, O, starts_with('to'))
-      ),
+      ) %>%
+        mutate(across(starts_with('to_'), ~ replace_na(.x, 0))),
       by = c('cohort', 'triangle')
     ) %>%
     arrange(orig, cohort, triangle) %>%
