@@ -152,36 +152,6 @@ NosplitAggregate <- function (
       fill = list(Z = 0, Z0 = 0, Lz = 0)
     )
   
-  # tabulate concurrent entries and exits by interval
-  ZW_tab <-
-    df %>%
-    select(t_in = !!t_in, t_out = !!t_out, d_in = !!d_in) %>%
-    # aggregate individual level entry
-    # and exit times into predefined age groups
-    mutate(
-      # add interval index to each entry
-      j = FindIntervalJ(pull(., t_in), breaks, closed_left),
-      # are entries and exits in same interval?
-      zw = j == FindIntervalJ(pull(., t_out), breaks)
-    ) %>%
-    # for each combination of
-    # state and
-    # interval
-    group_by(d_in, j) %>%
-    summarise(
-      # ...total concurrent entries and exits
-      # there may be NAs in logic vector <zw> when
-      # and entry or exit falls outside the range
-      # of all intervals. as those cases don't have to
-      # be counted na.rm=TRUE is applied
-      ZW = sum(zw, na.rm = TRUE),
-      .groups = 'drop'
-    ) %>%
-    complete(
-      d_in = k_in_, j = j_,
-      fill = list(ZW = 0)
-    )
-  
   # 2. Determine risk-sets and exposure times
   
   # exit counts for all possible combinations
@@ -199,7 +169,7 @@ NosplitAggregate <- function (
 
   # occurence-exposure table
   oe_tab <-
-    bind_cols(W_tab, Z_tab[,-(1:2)], ZW_tab[,-(1:2)]) %>%
+    bind_cols(W_tab, Z_tab[,-(1:2)]) %>%
     mutate(
       x = breaks[j],
       n = n_j_[j]
@@ -212,16 +182,10 @@ NosplitAggregate <- function (
       R = c(0, head(cumsum(Z) - cumsum(W), -1)),
       # population at risk at x_j
       P = R + Z0 - W0,
-      # number of observations in j that did neither start
-      # nor end during j
-      Q = R - W + ZW,
-      # number of observations entering j
-      # that do not end during j
-      U = Z - ZW,
       # total observation time during j
-      O = Q*n + (Z + W - ZW)*n - Lz - Lw,
+      O = (R + Z)*n - Lz - Lw,
       # number of intrastate transitions
-      I = Q + U,
+      I = R + Z - W,
     ) %>%
     ungroup() %>%
     left_join(W_k_tab_complete, by = c('d_in', 'j')) %>%
