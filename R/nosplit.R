@@ -1,38 +1,38 @@
-# Aggregate Transitions Counts and Occupancy Times
-#
-# Episode-split-free Risk-set and Exposure Time Calculation
-# from Event History Data
-#
-# @param df
-#   A data frame.
-# @param t_in
-#   Entry time into state.
-# @param d_in
-#   State being entered.
-# @param t_out
-#   Exit time from state.
-# @param d_out
-#   State being exited into.
-# @param breaks
-#   A numeric vector of break points for time-scale.
-# @param wide
-#   Output table in wide format (default=TRUE)?
-#
-# @return
-#   A data frame with columns
-#     orig: origin state
-#     j:    age group index
-#     x:    starting age of j
-#     n:    width of j
-#     Z:    number of entries into origin state during j
-#     W:    number of exits from origin state during j
-#     P:    population number in origin state at beginning of j
-#     O:    total observation time of population visiting origin state in j
-#     (if wide = FALSE)
-#     dest: destination state
-#     W_k:  number of exits from origin state to destination state during j
-#     (if wide = TRUE)
-#     to_*: number of exits from origin state to state * during j
+#' Aggregate Transitions Counts and Occupancy Times
+#'
+#' Episode-split-free Risk-set and Exposure Time Calculation
+#' from Event History Data
+#'
+#' @param df
+#'   A data frame.
+#' @param t_in
+#'   Entry time into state.
+#' @param d_in
+#'   State being entered.
+#' @param t_out
+#'   Exit time from state.
+#' @param d_out
+#'   State being exited into.
+#' @param breaks
+#'   A numeric vector of break points for time-scale.
+#' @param wide
+#'   Output table in wide format (default=TRUE)?
+#'
+#' @return
+#'   A data frame with columns
+#'     orig: origin state
+#'     j:    age group index
+#'     x:    starting age of j
+#'     n:    width of j
+#'     Z:    number of entries into origin state during j
+#'     W:    number of exits from origin state during j
+#'     P:    population number in origin state at beginning of j
+#'     O:    total observation time of population visiting origin state in j
+#'     (if wide = FALSE)
+#'     dest: destination state
+#'     W_k:  number of exits from origin state to destination state during j
+#'     (if wide = TRUE)
+#'     to_*: number of exits from origin state to state * during j
 NosplitAggregate <- function (
   df,
   t_in, d_in, t_out, d_out,
@@ -241,34 +241,34 @@ NosplitAggregate <- function (
   
 }
 
-# Aggregate Transitions Counts and Occupancy Times Into Lexis-Triangles
-#
-# @param df
-#   A data frame.
-# @param cohort
-#   Calendar time when age = 0, i.e. birth cohort.
-# @param age_in
-#   Entry age into state.
-# @param state_in
-#   State being entered.
-# @param age_out
-#   Exit age from state.
-# @param state_out
-#   State being exited into.
-# @param lexis_width
-#   A numeric scalar giving the interval width of the
-#   age, period and cohort groups
-#
-# @return
-#   A data frame with columns
-#     orig:     origin state
-#     cohort:   birth cohort
-#     period:   calendar time
-#     age:      time since birth
-#     triangle: Lexis triangle id on a per-cohort basis.
-#               starts at 1 at the youngest age and increases with age
-#     O:        total observation time of population visiting origin state
-#     to_*:     number of exits from origin state to state *
+#' Aggregate Transitions Counts and Occupancy Times Into Lexis-Triangles
+#'
+#' @param df
+#'   A data frame.
+#' @param cohort
+#'   Calendar time when age = 0, i.e. birth cohort.
+#' @param age_in
+#'   Entry age into state.
+#' @param state_in
+#'   State being entered.
+#' @param age_out
+#'   Exit age from state.
+#' @param state_out
+#'   State being exited into.
+#' @param lexis_width
+#'   A numeric scalar giving the interval width of the
+#'   age, period and cohort groups
+#'
+#' @return
+#'   A data frame with columns
+#'     orig:     origin state
+#'     cohort:   birth cohort
+#'     period:   calendar time
+#'     age:      time since birth
+#'     triangle: Lexis triangle id on a per-cohort basis.
+#'               starts at 1 at the youngest age and increases with age
+#'     O:        total observation time of population visiting origin state
+#'     to_*:     number of exits from origin state to state *
 NosplitAggregateLexis <- function (
   df, cohort, age_in, state_in, age_out, state_out,
   lexis_width = 1, precision = 1e-8

@@ -1,4 +1,5 @@
-pvt
+pvt/
+man/
 
 *.tar.gz
 .Rhistory
