@@ -408,7 +408,7 @@ NosplitAggregateLexis <- function (
       by = c('cohort', 'triangle')
     ) %>%
     arrange(orig, cohort, triangle) %>%
-    group_by(cohort) %>%
+    group_by(orig, cohort) %>%
     mutate_at(
       vars(O, starts_with('to')), 
       ~ RecursiveDiff(.),
