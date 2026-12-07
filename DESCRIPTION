@@ -6,6 +6,8 @@ Authors@R:
 Description: An episode-split free method to aggregate multi-state life-history data into time intervals. The "nosplit" method first produces summary tables from the unaltered individual level data set and then derives the interval and state specific risk sets, exposure times and transition counts via elementary calculations on the aggregated tables.
 License: LGPL (>= 3)
 Suggests: 
+    Epi,
+    popEpi,
     testthat (>= 3.0.0)
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
