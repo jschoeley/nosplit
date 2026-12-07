@@ -307,10 +307,9 @@ NosplitAggregateLexis <- function (
   # all event times are contained within grid
   breaks_cohort =
     seq(
-      (min_cohort%/%lexis_width)*lexis_width,
-      (max_cohort%/%lexis_width)*lexis_width+lexis_width,
-      lexis_width
-    )
+      min_cohort%/%lexis_width,
+      max_cohort%/%lexis_width+1
+    )*lexis_width
   breaks_age =
     seq(
       0,
