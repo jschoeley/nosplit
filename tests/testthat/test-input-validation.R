@@ -322,3 +322,41 @@ test_that("interval aggregation accepts unequal interval widths", {
     NosplitAggregate(episodes, entry, from, exit, to, breaks = c(0, 0.75, 2))
   )
 })
+
+test_that("disabling interval validation preserves valid results", {
+  expect_equal(
+    NosplitAggregate(episodes, entry, from, exit, to,
+                     breaks = 0:2, validate = FALSE),
+    NosplitAggregate(episodes, entry, from, exit, to, breaks = 0:2)
+  )
+})
+
+test_that("disabling Lexis validation preserves valid results", {
+  expect_equal(
+    NosplitAggregateLexis(episodes, birth, entry, from, exit, to,
+                          validate = FALSE),
+    NosplitAggregateLexis(episodes, birth, entry, from, exit, to)
+  )
+})
+
+test_that("interval validation can skip both validators", {
+  local_mocked_bindings(
+    ValidateEpisodes = function(...) stop("episode validation called"),
+    ValidateBreaks = function(...) stop("break validation called")
+  )
+  expect_no_error(
+    NosplitAggregate(episodes, entry, from, exit, to,
+                     breaks = 0:2, validate = FALSE)
+  )
+})
+
+test_that("Lexis validation can skip validators including nested calls", {
+  local_mocked_bindings(
+    ValidateEpisodes = function(...) stop("episode validation called"),
+    ValidateBreaks = function(...) stop("break validation called")
+  )
+  expect_no_error(
+    NosplitAggregateLexis(episodes, birth, entry, from, exit, to,
+                          validate = FALSE)
+  )
+})

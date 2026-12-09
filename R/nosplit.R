@@ -17,6 +17,9 @@
 #'   A numeric vector of break points for time-scale.
 #' @param wide
 #'   Output table in wide format (default=TRUE)?
+#' @param validate
+#'   Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
+#'   invalid inputs may cause errors or incorrect results.
 #'
 #' @return
 #'   A data frame with columns
@@ -38,7 +41,7 @@ NosplitAggregate <- function (
   t_in, d_in, t_out, d_out,
   breaks,
   wide = TRUE, drop0exp = TRUE,
-  closed_left = TRUE
+  closed_left = TRUE, validate = TRUE
 ) {
 
   require(tidyverse)
@@ -46,11 +49,13 @@ NosplitAggregate <- function (
   t_in = enquo(t_in); d_in = enquo(d_in);
   t_out= enquo(t_out); d_out = enquo(d_out)
 
-  ValidateBreaks(breaks)
+  if (validate) {
+    ValidateBreaks(breaks)
 
-  ValidateEpisodes(select(
-    df, t_in = !!t_in, d_in = !!d_in, t_out = !!t_out, d_out = !!d_out
-  ))
+    ValidateEpisodes(select(
+      df, t_in = !!t_in, d_in = !!d_in, t_out = !!t_out, d_out = !!d_out
+    ))
+  }
   
   # total number of age intervals
   J_ = length(breaks)-1
@@ -232,6 +237,9 @@ NosplitAggregate <- function (
 #' @param lexis_width
 #'   A numeric scalar giving the interval width of the
 #'   age, period and cohort groups
+#' @param validate
+#'   Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
+#'   invalid inputs may cause errors or incorrect results.
 #'
 #' @return
 #'   A data frame with columns
@@ -245,7 +253,7 @@ NosplitAggregate <- function (
 #'     to_*:     number of exits from origin state to state *
 NosplitAggregateLexis <- function (
   df, cohort, age_in, state_in, age_out, state_out,
-  lexis_width = 1, precision = 1e-8
+  lexis_width = 1, precision = 1e-8, validate = TRUE
 ) {
   
   require(tidyverse)
@@ -254,10 +262,12 @@ NosplitAggregateLexis <- function (
   age_in_ <- enquo(age_in); state_in_ <- enquo(state_in)
   age_out_ <- enquo(age_out); state_out_ <- enquo(state_out)
 
-  ValidateEpisodes(select(
-    df, t_in = !!age_in_, d_in = !!state_in_,
-    t_out = !!age_out_, d_out = !!state_out_
-  ))
+  if (validate) {
+    ValidateEpisodes(select(
+      df, t_in = !!age_in_, d_in = !!state_in_,
+      t_out = !!age_out_, d_out = !!state_out_
+    ))
+  }
   
   # dimensions of Lexis surface
   min_cohort <- min(pull(df, !!cohort_))
@@ -299,7 +309,7 @@ NosplitAggregateLexis <- function (
       ~ NosplitAggregate(
         ., !!age_in_, !!state_in_, !!age_out_, !!state_out_,
         breaks = breaks_age,
-        drop0exp = FALSE, closed_left = TRUE
+        drop0exp = FALSE, closed_left = TRUE, validate = validate
       )
     ) %>%
     ungroup() %>%
@@ -324,7 +334,8 @@ NosplitAggregateLexis <- function (
         breaks =
           # period must be larger or equal to cohort
           breaks_period[breaks_period >= pull(.y, cohort)],
-        drop0exp = FALSE, closed_left = TRUE, wide = TRUE
+        drop0exp = FALSE, closed_left = TRUE, wide = TRUE,
+        validate = validate
       )
     ) %>%
     ungroup() %>%
