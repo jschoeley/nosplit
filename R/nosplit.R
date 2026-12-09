@@ -1,7 +1,6 @@
 #' @importFrom dplyr %>% across arrange bind_cols bind_rows filter group_by
-#'   group_modify left_join mutate mutate_at n pull select starts_with summarise
-#'   ungroup vars
-#' @importFrom tidyr complete crossing replace_na spread
+#'   group_modify left_join mutate n pull select starts_with summarise ungroup
+#' @importFrom tidyr complete crossing pivot_wider replace_na
 #' @importFrom rlang enquo
 #' @importFrom utils head
 NULL
@@ -219,7 +218,7 @@ NosplitAggregate <- function (
     oe_tab <-
       oe_tab %>%
       mutate(dest = paste0('to_', dest)) %>%
-      spread(key = dest, value = W_k)
+      pivot_wider(names_from = dest, values_from = W_k, names_sort = TRUE)
   }
   
   
@@ -390,10 +389,7 @@ NosplitAggregateLexis <- function (
     ) %>%
     arrange(orig, cohort, triangle) %>%
     group_by(orig, cohort) %>%
-    mutate_at(
-      vars(O, starts_with('to')), 
-      ~ RecursiveDiff(.),
-    ) %>%
+    mutate(across(c(O, starts_with('to')), RecursiveDiff)) %>%
     mutate(O = ifelse(O < precision, 0, O)) %>%
     ungroup() %>%
     select(orig, cohort, period, age, triangle, O, starts_with('to'))
