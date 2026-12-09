@@ -44,6 +44,7 @@ NULL
 #'     W_k:  number of exits from origin state to destination state during j
 #'     (if wide = TRUE)
 #'     to_*: number of exits from origin state to state * during j
+#' @export
 NosplitAggregate <- function (
   df,
   t_in, d_in, t_out, d_out,
@@ -257,6 +258,7 @@ NosplitAggregate <- function (
 #'               starts at 1 at the youngest age and increases with age
 #'     O:        total observation time of population visiting origin state
 #'     to_*:     number of exits from origin state to state *
+#' @export
 NosplitAggregateLexis <- function (
   df, cohort, age_in, state_in, age_out, state_out,
   lexis_width = 1, precision = 1e-8, validate = TRUE
