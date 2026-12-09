@@ -1,3 +1,11 @@
+#' @importFrom dplyr %>% across arrange bind_cols bind_rows filter group_by
+#'   group_modify left_join mutate mutate_at n pull select starts_with summarise
+#'   ungroup vars
+#' @importFrom tidyr complete crossing replace_na spread
+#' @importFrom rlang enquo
+#' @importFrom utils head
+NULL
+
 #' Aggregate Transitions Counts and Occupancy Times
 #'
 #' Episode-split-free Risk-set and Exposure Time Calculation
@@ -44,8 +52,6 @@ NosplitAggregate <- function (
   closed_left = TRUE, validate = TRUE
 ) {
 
-  require(tidyverse)
-  
   t_in = enquo(t_in); d_in = enquo(d_in);
   t_out= enquo(t_out); d_out = enquo(d_out)
 
@@ -255,8 +261,6 @@ NosplitAggregateLexis <- function (
   df, cohort, age_in, state_in, age_out, state_out,
   lexis_width = 1, precision = 1e-8, validate = TRUE
 ) {
-  
-  require(tidyverse)
 
   cohort_ <- enquo(cohort)
   age_in_ <- enquo(age_in); state_in_ <- enquo(state_in)
