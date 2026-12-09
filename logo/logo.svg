@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  nosplit hex logo
+  Colors after the German stop sign (VZ 206):
+    red   RAL 3020 traffic red   #CC0605
+    white RAL 9016 traffic white #F1F0EA
+  Geometry: pointy-top hexagon, 520 x 600 (hexSticker proportions).
+
+  The "split": the sign is cut along a line through the hex center and
+  the two halves are slid against each other along the cut. Each half keeps
+  the full hex size and its white border; the viewBox is padded by the
+  shift so the offset ends are not cropped.
+  Cut angle: -40deg rotation of the vertical, i.e. the NO stacking direction
+  (-30deg) tilted by a further 10deg so the cut crosses every NO.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="-6 -7 532 614" width="532" height="614">
+  <title>nosplit</title>
+  <defs>
+    <!-- the unsplit sign -->
+    <g id="sign">
+      <!-- white border running out to the edge, as on the stop sign -->
+      <polygon points="260,0 519.8,150 519.8,450 260,600 0.2,450 0.2,150"
+               fill="#F1F0EA"/>
+      <!-- red field inset by the border width -->
+      <polygon points="260,18 504.2,159 504.2,441 260,582 15.8,441 15.8,159"
+               fill="#CC0605"/>
+      <!-- stacked "NO"s, rotated -30deg to run parallel to the upper-left
+           and lower-right borders; stacking runs from upper left to lower
+           right -->
+      <g transform="rotate(-30 260 300)"
+         font-family="'DIN 1451 Mittelschrift', 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', 'Nimbus Sans Narrow', sans-serif"
+         font-weight="700" font-size="105" fill="#F1F0EA" text-anchor="middle">
+        <text x="260" y="147">NO</text>
+        <text x="260" y="242">NO</text>
+        <text x="260" y="432">NO</text>
+        <text x="260" y="527">NO</text>
+      </g>
+    </g>
+    <!-- half-planes on either side of the cut through (260, 300) -->
+    <!-- side a overlaps the cut by 2px to avoid an anti-aliasing seam -->
+    <clipPath id="side-a">
+      <rect x="-2000" y="-2000" width="2262" height="4600"
+            transform="rotate(-40 260 300)"/>
+    </clipPath>
+    <clipPath id="side-b">
+      <rect x="260" y="-2000" width="2260" height="4600"
+            transform="rotate(-40 260 300)"/>
+    </clipPath>
+  </defs>
+
+  <g>
+    <!-- halves slid 9px each way along the cut direction (0.643, 0.766) -->
+    <g clip-path="url(#side-a)">
+      <use xlink:href="#sign" transform="translate(-5.785 -6.894)"/>
+    </g>
+    <g clip-path="url(#side-b)">
+      <use xlink:href="#sign" transform="translate(5.785 6.894)"/>
+    </g>
+  </g>
+
+  <!-- unsplit NOSPLIT banner in the gap between the NOs: drawn on top of
+       both halves, unshifted, so it bridges the cut in one piece -->
+  <g transform="rotate(-30 260 300)">
+    <rect x="90" y="259" width="340" height="82" fill="#F1F0EA"/>
+    <text x="260" y="324" text-anchor="middle"
+          font-family="'DIN 1451 Mittelschrift', 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', 'Nimbus Sans Narrow', sans-serif"
+          font-weight="700" font-size="68" letter-spacing="2"
+          fill="#CC0605">NOSPLIT</text>
+  </g>
+</svg>
