@@ -32,6 +32,15 @@ NosplitAggregate(
 
 \item{wide}{Output table in wide format (default=TRUE)?}
 
+\item{drop0exp}{Drop intervals with non-positive exposure (default=TRUE)?}
+
+\item{closed_left}{Use left-closed intervals [a, b) (default=TRUE)? If FALSE, use
+right-closed intervals (a, b], with the first interval including
+its lower boundary.
+
+[a, b) (default=TRUE)? If FALSE, use
+right-closed intervals (a, b]: R:a,\%20b)\%20(default=TRUE)?\%20If\%20FALSE,\%20use\%0A\%20\%20right-closed\%20intervals\%20(a,\%20b}
+
 \item{validate}{Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
 invalid inputs may cause errors or incorrect results.}
 }

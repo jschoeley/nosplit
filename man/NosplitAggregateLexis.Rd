@@ -32,6 +32,8 @@ NosplitAggregateLexis(
 \item{lexis_width}{A numeric scalar giving the interval width of the
 age, period and cohort groups}
 
+\item{precision}{Exposure values below this threshold are set to zero (default=1e-8).}
+
 \item{validate}{Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
 invalid inputs may cause errors or incorrect results.}
 }

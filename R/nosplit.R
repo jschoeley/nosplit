@@ -24,6 +24,12 @@ NULL
 #'   A numeric vector of break points for time-scale.
 #' @param wide
 #'   Output table in wide format (default=TRUE)?
+#' @param drop0exp
+#'   Drop intervals with non-positive exposure (default=TRUE)?
+#' @param closed_left
+#'   Use left-closed intervals [a, b) (default=TRUE)? If FALSE, use
+#'   right-closed intervals (a, b], with the first interval including
+#'   its lower boundary.
 #' @param validate
 #'   Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
 #'   invalid inputs may cause errors or incorrect results.
@@ -243,6 +249,8 @@ NosplitAggregate <- function (
 #' @param lexis_width
 #'   A numeric scalar giving the interval width of the
 #'   age, period and cohort groups
+#' @param precision
+#'   Exposure values below this threshold are set to zero (default=1e-8).
 #' @param validate
 #'   Validate inputs (default=TRUE)? Set to FALSE only for trusted inputs;
 #'   invalid inputs may cause errors or incorrect results.
