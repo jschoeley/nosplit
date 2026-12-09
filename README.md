@@ -1,4 +1,8 @@
-# nosplit
+# nosplit <img src="logo/png_output/logo.png" align="right" width="150" height="173" alt="nosplit logo" />
+
+Jonas Schöley
+[![ORCID](https://info.orcid.org/wp-content/uploads/2019/11/orcid_16x16.png)](https://orcid.org/0000-0002-3340-8518)
+[jschoeley.com](https://www.jschoeley.com/)
 
 <!-- badges: start -->
 <!-- badges: end -->
