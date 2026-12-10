@@ -2,25 +2,29 @@
 
 export(NosplitAggregate)
 export(NosplitAggregateLexis)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,across)
-importFrom(dplyr,arrange)
-importFrom(dplyr,bind_cols)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,filter)
-importFrom(dplyr,group_by)
-importFrom(dplyr,group_modify)
-importFrom(dplyr,left_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,n)
-importFrom(dplyr,pull)
-importFrom(dplyr,select)
-importFrom(dplyr,starts_with)
-importFrom(dplyr,summarise)
-importFrom(dplyr,ungroup)
+importFrom(dplyr,
+  "%>%",
+  across,
+  arrange,
+  bind_cols,
+  bind_rows,
+  filter,
+  group_by,
+  group_modify,
+  left_join,
+  mutate,
+  n,
+  pull,
+  select,
+  starts_with,
+  summarise,
+  ungroup
+)
 importFrom(rlang,enquo)
-importFrom(tidyr,complete)
-importFrom(tidyr,crossing)
-importFrom(tidyr,pivot_wider)
-importFrom(tidyr,replace_na)
+importFrom(tidyr,
+  complete,
+  crossing,
+  pivot_wider,
+  replace_na
+)
 importFrom(utils,head)

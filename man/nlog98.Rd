@@ -26,7 +26,7 @@ Statistics Netherlands; life-history preparation by Matsuo and Willekens
 \url{https://cran.r-project.org/src/contrib/Archive/Biograph/Biograph_2.0.6.tar.gz}.
 }
 \usage{
-nlog98
+data(nlog98)
 }
 \description{
 Episode-level life histories for 500 respondents from the Netherlands Family
