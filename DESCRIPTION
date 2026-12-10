@@ -15,6 +15,7 @@ Suggests:
     ggplot2,
     knitr,
     microbenchmark,
+    pkgload,
     popEpi,
     purrr,
     rmarkdown,

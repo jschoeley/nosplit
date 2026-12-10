@@ -10,3 +10,4 @@ vignettes/*.html
 vignettes/*.pdf
 *_cache
 .Rproj.user
+.quarto/

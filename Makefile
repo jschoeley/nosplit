@@ -1,6 +1,6 @@
-.PHONY: build document test install
+.PHONY: build document test readme install
 
-build: document test
+build: document test readme
 	R CMD build .
 
 document:
@@ -8,6 +8,9 @@ document:
 
 test:
 	Rscript -e 'testthat::test_local()'
+
+readme:
+	quarto render README.qmd
 
 install: document
 	R CMD INSTALL .

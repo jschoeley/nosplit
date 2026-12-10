@@ -1,7 +1,10 @@
-^pvt/
+^pvt
 ^nosplit\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.md$
+^README\.qmd$
+^README_files$
+^\.quarto$
 ^cran-comments\.md$
 ^logo$
